@@ -81,13 +81,8 @@ static uint8_t crc8_update(uint8_t crc, uint8_t data) {
 void onPacketReceived(uint8_t type, const uint8_t* payload, uint8_t len) {
   switch (type) {
 
-    case MSG_PONG:
-      /*
-         Pong message received from Pi
-         Typically used to confirm link is alive
-         No action required here unless you want
-         to implement timeout/watchdog logic.
-      */
+    case MSG_PING:
+      Serial.println('Hi');
       break;
 
     default:
@@ -180,6 +175,7 @@ void processIncomingSerial() {
 void setup() {
   // Configure hardware outputs
   // Initialize UART
+  Serial.begin(BAUD);
   UART_PORT.begin(BAUD);
 
   /*
